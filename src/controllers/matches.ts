@@ -70,9 +70,13 @@ export const createMatch = async (
                     ) ?? "scheduled",
             })
             .returning();
+        if (res.app.locals.broadcastMatchCreated) {
+            res.app.locals.broadcastMatchCreated(event);
+        }
 
         return res.status(201).json({ status: "success", match: event });
     } catch (err) {
+        console.log(err);
         return res.status(500).json({
             status: "failed",
             error: "failed to create match",

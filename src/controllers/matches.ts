@@ -20,7 +20,7 @@ export const listMatches = async (
         return res.status(400).json({
             status: "failed",
             error: "invalid query",
-            details: JSON.stringify(parsed.error),
+            details: parsed.error.issues,
         });
     }
     const limit = Math.min(parsed.data.limit ?? 50, MAX_LIMIT);
@@ -50,7 +50,7 @@ export const createMatch = async (
         return res.status(400).json({
             status: "failed",
             error: "invalid payload",
-            details: JSON.stringify(parsed.error),
+            details: parsed.error.issues,
         });
     }
 

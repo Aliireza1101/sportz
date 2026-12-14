@@ -7,14 +7,21 @@ interface JsonPayload {
 
 type Match = typeof matches.$inferSelect;
 
+const MAX_CLIENTS = 100;
+const MAX_BUFFERED_BYTES = 1024 * 1024;
+
 function sendJson(socket: WebSocket, payload: JsonPayload) {
     if (socket.readyState !== WebSocket.OPEN) return;
+    if (socket.bufferedAmount > MAX_BUFFERED_BYTES) {
+        socket.terminate();
+        return;
+    }
     socket.send(JSON.stringify(payload));
 }
 
 function broadcast(wss: WebSocketServer, payload: JsonPayload) {
     for (const client of wss.clients) {
-        sendJson(client, payload);
+        sendJson(client, payload)
     }
 }
 
@@ -26,6 +33,10 @@ export function attachWebSocketServer(server: import("node:http").Server){
     });
 
     wss.on("connection", (socket) => {
+        if (wss.clients.size > MAX_CLIENTS) {
+            socket.close(1013, "Server busy, try again later");
+            return;
+        }
         sendJson(socket, { type: "welcome" });
         socket.on("error", console.error);
     });

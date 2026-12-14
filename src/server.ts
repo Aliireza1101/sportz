@@ -5,7 +5,7 @@ import matchesRouter from "./routes/matches.js";
 import homeRouter from "./routes/home.js";
 import { attachWebSocketServer } from "./ws/server.js";
 
-const PORT = Number(process.env.PORT) ?? 3000;
+const PORT = Number(process.env.PORT || 3000);
 const app = express();
 const server = http.createServer(app);
 

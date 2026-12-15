@@ -5,6 +5,7 @@ import { rateLimit } from "express-rate-limit";
 import http from "http";
 
 import matchesRouter from "./routes/matches.js";
+import commentaryRouter from "./routes/commentary.js";
 import homeRouter from "./routes/home.js";
 import { attachWebSocketServer } from "./ws/server.js";
 
@@ -26,6 +27,7 @@ app.use(express.json());
 
 app.get("/", homeRouter);
 app.use("/matches", matchesRouter);
+app.use("/matches/:id/commentary", commentaryRouter);
 
 app.locals.broadcastMatchCreated = attachWebSocketServer(server);
 

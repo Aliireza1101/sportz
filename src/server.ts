@@ -29,7 +29,10 @@ app.get("/", homeRouter);
 app.use("/matches", matchesRouter);
 app.use("/matches/:id/commentary", commentaryRouter);
 
-app.locals.broadcastMatchCreated = attachWebSocketServer(server);
+const { broadcastMatchCreated, broadcastCommentary } =
+    attachWebSocketServer(server);
+app.locals.broadcastMatchCreated = broadcastMatchCreated;
+app.locals.broadcastCommentary = broadcastCommentary;
 
 server.listen(PORT, () => {
     console.log(`Server running at http://0.0.0.0:${PORT}`);

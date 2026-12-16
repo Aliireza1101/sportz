@@ -79,6 +79,10 @@ export const createCommentary = async (req: Request, res: Response) => {
             })
             .returning();
 
+        if (res.app.locals.broadcastCommentary) {
+            res.app.locals.broadcastCommentary(created?.matchId, created);
+        }
+
         return res.status(201).json({ status: "success", commentary: created });
     } catch (error) {
         console.error(error);
